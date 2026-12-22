@@ -1,5 +1,39 @@
 # CHANGELOG: `eFLBoost with NSGAII & RS.ipynb`
 
+## Version 2: top-down layout in the style of the MOO-AutoML reference notebook
+The notebook was rearranged so it reads like a script from top to bottom, following the layout of the
+MOO-AutoML CICEVSE2024 notebook (format only; no code, models or hyperparameters were taken from it).
+**Nothing was run**; the same static checks pass (all 48 code cells compile, no cell uses a name defined in a
+later cell, pyflakes clean apart from the `%pip` magic, no NSGA-II / smoke mentions), and the protected algorithm
+cells are still byte-identical to version 1 (the diff in the appendix still applies).
+
+- **No more "all helpers at the start".** The old section 3 (all metric, latency, storage, table and plot
+  helpers in one place) is gone: every helper is now defined in the cell right before its first use
+  (e.g. `fmt_values`/`format_table`/`save_table` in the baseline summary cell, `save_fig`/`style` in the
+  ablation chart cell, `pareto_mask` in the Pareto report, `utility_scores`/`select_candidate` in the selection step).
+- **Headings as in the reference:** "Import libraries", "Read the CICEVSE2024 dataset", "Train / validation /
+  test split", "# Baseline Machine Learning Models", "# MOO IDS" with numbered steps 1-14
+  (algorithm, partitioning, default, local-only, ablation, search settings, run search, Pareto front report,
+  hypervolume, selection, final test evaluation, final reports, analyses, Pareto visualization).
+- **Data step split into small cells:** load, preview `data`, `value_counts()`, optional sampling + label
+  encoding + X/y, results folder.
+- **One cell per baseline** (Random Forest, Decision Tree, XGBoost, LightGBM), each printing a result block in
+  the reference's format: training time, testing time ms/sample, P99, model size, Accuracy %, Precision %,
+  Recall %, Weighted F1 %, Macro F1 %, Macro recall %, worst-class recall %, confusion matrix and
+  classification report. New `print_report` (same block for eFL-Boost models) and `baseline(name, factory)`;
+  `BASELINE_MODELS` removed (each model is constructed in its own cell). Baseline result files now also store
+  `y_pred` for the confusion matrix.
+- **Visible outputs per step:** full report for the default eFL-Boost (step 3) and for the F1-only and both
+  MOO-selected models (step 11, with their hyperparameters); a new Pareto front report (step 8) prints the
+  feasible Pareto-optimal trials of every search.
+- Algorithm cells now each have a short markdown title (softmax, cut points, histograms, split gain, tree node,
+  tree building, builder choice, model, training wrapper).
+- Settings stay in `CONFIG`, each group added in the step that first uses it (hypervolume settings in step 9,
+  bootstrap in step 12).
+- If you ran version 1 already, delete its `results/<csv>` folder first: version-1 baseline files have no `y_pred`.
+
+## Version 1
+
 The notebook was edited in place and reorganised to read top to bottom in the sections 1 to 5.7 listed below.
 **Nothing was run.** The only checks were static ones: the notebook JSON parses; every code cell compiles (IPython
 magics converted first); no cell uses a name defined in a later cell; pyflakes finds no unused imports or
