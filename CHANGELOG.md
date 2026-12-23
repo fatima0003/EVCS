@@ -1,5 +1,16 @@
 # CHANGELOG: `eFLBoost with NSGAII & RS.ipynb`
 
+## Version 3: all results saved directly in one Google Drive folder
+- Cell 4 (settings): removed `PROJECT_DIR` and `os.chdir`. `CONFIG["results_dir"]` is now the Drive folder
+  `/content/drive/MyDrive/eflboost_results` (local `eflboost_results` outside Colab).
+- Cell 6 (load data): `DATA_FILE = "/content/CICEVSE2024_12classes_sample.csv"` (CSV uploaded to the Colab runtime).
+- Cell 10 (results folder): no CSV-named folder and no `baselines/ efl/ ablation/ search/ models/ tables/ figures/`
+  subfolders any more; every file is written directly in `results_dir` (`TABLE_DIR = FIG_DIR = RESULTS_DIR`).
+  A sampled trial run (`sample_frac < 1`) writes to the sibling folder `eflboost_results_frac<f>`.
+- Cells 17, 48, 53, 58: file names now carry a prefix so they stay unique in one folder:
+  `baseline__`, `final__`, `model__`, `ablation__`, `search__`.
+- Cells 0 and 3: markdown updated to match. Static checks pass again; algorithm cells untouched.
+
 ## Version 2: top-down layout in the style of the MOO-AutoML reference notebook
 The notebook was rearranged so it reads like a script from top to bottom, following the layout of the
 MOO-AutoML CICEVSE2024 notebook (format only; no code, models or hyperparameters were taken from it).
